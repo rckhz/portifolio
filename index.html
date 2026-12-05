@@ -75,13 +75,19 @@
   @media (max-width: 639px) { main > section:not(.hero) { height: auto; min-height: 0; padding-block: var(--s-8); } main > section:not(.hero) > .wrap, #servicos .grid.fill { height: auto; min-height: 0; flex: none; } :is(#projetos, #modelos) .panel { --p-h: 220px; } :is(#projetos, #modelos) .panel > .frame__img { object-position: 0 0; } }
   main > #modelos, main > #modelos > .wrap { height: auto; min-height: 0; }
   /* prévia ao vivo dos projetos, aberta dentro do próprio site */
-  #modelos .grid { row-gap: 20px; }
+  #modelos .grid { --cor-divisoria: color-mix(in srgb, var(--p-accent) 55%, transparent); row-gap: 20px; }
   #modelos .modelo-divisoria {
     grid-column: 1 / -1;
     height: 1px;
-    background: color-mix(in srgb, var(--p-accent) 55%, transparent);
+    background: var(--cor-divisoria);
   }
   @media (min-width: 720px) {
+    #modelos .grid {
+      background-image: linear-gradient(var(--cor-divisoria), var(--cor-divisoria));
+      background-position: center;
+      background-size: 1px 100%;
+      background-repeat: no-repeat;
+    }
     #modelos .modelo-divisoria:nth-of-type(odd) { display: none; }
   }
   .panel { position: relative; }
