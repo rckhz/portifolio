@@ -75,6 +75,15 @@
   @media (max-width: 639px) { main > section:not(.hero) { height: auto; min-height: 0; padding-block: var(--s-8); } main > section:not(.hero) > .wrap, #servicos .grid.fill { height: auto; min-height: 0; flex: none; } :is(#projetos, #modelos) .panel { --p-h: 220px; } :is(#projetos, #modelos) .panel > .frame__img { object-position: 0 0; } }
   main > #modelos, main > #modelos > .wrap { height: auto; min-height: 0; }
   /* prévia ao vivo dos projetos, aberta dentro do próprio site */
+  #modelos .grid { row-gap: 20px; }
+  #modelos .modelo-divisoria {
+    grid-column: 1 / -1;
+    height: 1px;
+    background: color-mix(in srgb, var(--p-accent) 55%, transparent);
+  }
+  @media (min-width: 720px) {
+    #modelos .modelo-divisoria:nth-of-type(odd) { display: none; }
+  }
   .panel { position: relative; }
   .preview-pill { position: absolute; right: var(--s-4); bottom: var(--s-4); z-index: 1; padding: 6px 12px; border-radius: 999px;
     background: var(--p-ink); color: var(--p-bg); font: 500 var(--t-label)/1.2 var(--font-text); }
@@ -176,16 +185,19 @@
             <p>Escolha o banho ou a tosa, confira o preço e marque um horário.</p>
             <div class="panel"><img class="frame__img" src="img/modelo-petshop.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
           </a>
+          <span class="modelo-divisoria" aria-hidden="true"></span>
           <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/pizzaria/" data-preview="https://deds-modelos.vercel.app/pizzaria/" data-modelo="pizzaria">
             <h3>Forno da Maré Alta</h3>
             <p>Monte uma pizza meia a meia e confira o total com a entrega.</p>
             <div class="panel"><img class="frame__img" src="img/modelo-pizzaria.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
           </a>
+          <span class="modelo-divisoria" aria-hidden="true"></span>
           <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/pilates/" data-preview="https://deds-modelos.vercel.app/pilates/" data-modelo="pilates">
             <h3>Studio Salina</h3>
             <p>Compare os planos, escolha um horário e agende uma aula experimental.</p>
             <div class="panel"><img class="frame__img" src="img/modelo-pilates.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
           </a>
+          <span class="modelo-divisoria" aria-hidden="true"></span>
           <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/assistencia/" data-preview="https://deds-modelos.vercel.app/assistencia/" data-modelo="assistencia">
             <h3>Ponto de Solda</h3>
             <p>Selecione o aparelho e o defeito para calcular o orçamento do conserto.</p>
