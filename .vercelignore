@@ -1,0 +1,18 @@
+# arquivos de trabalho (prints brutos, verificações)
+raw/
+shots/
+.taste-skill/
+# partes do kit que a página não usa
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/icons/demo/
+assets/layout/img/
+assets/moments/_demo/
+assets/**/*.mjs
+
+.vercel
+.env*
+
+.git/
+.env*

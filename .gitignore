@@ -10,3 +10,6 @@ assets/icons/demo/
 assets/layout/img/
 assets/moments/_demo/
 assets/**/*.mjs
+
+.vercel
+.env*

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deds: sites e sistemas para negócios de Santos</title>
-<meta name="description" content="A Deds cria o site do seu negócio e sistemas sob medida, como agendamento e área com login. Veja seis projetos e peça o orçamento pelo WhatsApp.">
+<title>Deds: sites e sistemas para pequenos negócios</title>
+<meta name="description" content="A Deds cria o site do seu negócio e sistemas sob medida, como agendamento e área com login. Prévia grátis da página inicial: você só paga se aprovar.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Deds: sites e sistemas para negócios de Santos">
+<meta property="og:title" content="Deds: sites e sistemas para pequenos negócios">
 <meta property="og:description" content="Site para o seu negócio e sistemas sob medida, com orçamento pelo WhatsApp.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,14 +36,60 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
+  /* a frase do "Por que ter um site" ocupa só o espaço dela, sem uma tela inteira vazia embaixo */
+  main > section:is(#servicos, #porque, #como-funciona, #faq) { height: auto; min-height: 0; padding-block: var(--s-9); }
+  @media (max-width: 639px) { main > section:is(#servicos, #porque, #como-funciona, #faq) { padding-block: var(--s-8); } }
+  .steps-grid > .card { display: grid; align-content: start; gap: var(--s-3); }
+  .steps-grid > .card h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: 0; }
+  /* cabeçalho: barra preta, links brancos, o da seção atual em rosa, botão rosa arredondado */
+  header.nav.nav--tone { border-bottom-color: transparent; }
+  .nav--tone .nav__link { color: var(--p-inv-ink); font-weight: 500; transition: color 160ms ease; }
+  .nav--tone .nav__link:hover, .nav--tone .nav__link.is-current { color: var(--p-accent); }
+  .nav--tone .nav__cta { border-radius: 999px; background: var(--p-accent); color: #111; gap: var(--s-2); }
+  .nav--tone .nav__cta svg { flex: none; }
+  /* o site do topo funcionando de verdade: dá para navegar e buscar dentro do quadro (computador e tablet) */
+  .hero__live { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; background: #1a2620; }
+  .hero__live-bar { flex: none; height: 40px; display: flex; align-items: center; gap: var(--s-3); padding: 0 var(--s-2) 0 var(--s-4); background: var(--p-ink); color: var(--p-bg); font-size: var(--t-label); }
+  .hero__live-dots { display: flex; gap: 6px; } .hero__live-dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a39; }
+  .hero__live-url { flex: 1; min-width: 0; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero__live-full { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--p-accent); color: #111; font: 500 var(--t-label)/1 var(--font-text); cursor: pointer; }
+  .hero__live iframe { flex: 1; width: 100%; border: 0; background: #1a2620; }
+  .frame > .hero__live, .frame > .hero__tap { position: absolute; }
+  .hero__tap { display: none; }
+  @media (max-width: 639px) {
+    .hero__live { display: none; }
+    .hero__tap, .frame > .hero__tap { display: inline-flex; position: absolute; right: var(--s-4); bottom: var(--s-4); z-index: 1; height: 44px; align-items: center; padding: 0 var(--s-5); border: 0; border-radius: 999px; background: var(--p-accent); color: #111; font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+  }
+  /* topo só com texto, centralizado na altura, sem tela vazia embaixo */
+  main > section.hero.hero--split { height: auto; min-height: 76svh; display: flex; align-items: center; padding-top: calc(var(--nav) + var(--s-9)); padding-bottom: var(--s-9); }
+  main > section.hero.hero--split > .wrap { width: min(100% - 2 * var(--gut), 1280px); }
+  @media (max-width: 639px) { main > section.hero.hero--split { min-height: 0; padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-8); } }
+  #porque .t-label { font-size: var(--t-lead); font-weight: 500; margin-bottom: var(--s-3); }
+  #hero-h { font-size: clamp(40px, 5.6vw, 80px); max-width: 14ch; }
   .nav__logo img { display: block; height: 22px; width: auto; }
   .footer__brand img { display: block; height: 28px; width: auto; }
-  :is(#projetos, #sistemas) .panel { --p-h: 372px; }
-  :is(#projetos, #sistemas) .panel > .frame__img { object-position: 50% 0; }
-  .close__media > img { --pos: 0 0; }
-  @media (max-width: 1023px) { :is(#projetos, #sistemas) { --h: 2; --hm: 2; } }
-  @media (min-width: 640px) and (max-width: 1023px) { :is(#projetos, #sistemas) .panel { --p-h: 340px; } }
-  @media (max-width: 639px) { :is(#projetos, #sistemas) .panel { --p-h: 264px; } #sistemas .panel { --p-h: 310px; } #servicos { --hm: 2; } #servicos .frame--fill { min-height: 560px; } }
+  :is(#projetos, #modelos) .panel { --p-h: 372px; }
+  :is(#projetos, #modelos) .panel > .frame__img { object-position: 50% 0; }
+  @media (min-width: 640px) and (max-width: 1023px) { :is(#projetos, #modelos) .panel { --p-h: 420px; } .steps-grid > .card { grid-column: span 6; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { :is(#projetos, #modelos) .panel { --p-h: 260px; } }
+  @media (max-width: 639px) { main > section:not(.hero) { height: auto; min-height: 0; padding-block: var(--s-8); } main > section:not(.hero) > .wrap, #servicos .grid.fill { height: auto; min-height: 0; flex: none; } :is(#projetos, #modelos) .panel { --p-h: 220px; } :is(#projetos, #modelos) .panel > .frame__img { object-position: 0 0; } }
+  main > #modelos, main > #modelos > .wrap { height: auto; min-height: 0; }
+  /* prévia ao vivo dos projetos, aberta dentro do próprio site */
+  .panel { position: relative; }
+  .preview-pill { position: absolute; right: var(--s-4); bottom: var(--s-4); z-index: 1; padding: 6px 12px; border-radius: 999px;
+    background: var(--p-ink); color: var(--p-bg); font: 500 var(--t-label)/1.2 var(--font-text); }
+  .preview-float { font: inherit; color: inherit; text-align: left; border: 0; cursor: pointer; display: grid; gap: var(--s-1); }
+  .preview-float__go { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-2); font-weight: 500; font-size: var(--t-small); }
+  dialog.preview { width: calc(100vw - 48px); height: calc(100svh - 48px); max-width: none; max-height: none; padding: 0; border: 0;
+    border-radius: var(--r-lg); overflow: hidden; background: var(--p-ink); color: var(--p-bg); }
+  dialog.preview::backdrop { background: rgb(21 21 21 / .72); }
+  .preview__bar { display: flex; align-items: center; gap: var(--s-4); height: 56px; padding: 0 var(--s-3) 0 var(--s-5); }
+  .preview__title { font: 500 var(--t-body)/1 var(--font-text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preview__bar a { color: var(--p-bg); font-size: var(--t-small); }
+  .preview__close { width: 44px; height: 44px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--p-bg); font-size: 24px; cursor: pointer; }
+  .preview__close:hover { background: rgb(255 255 255 / .1); }
+  dialog.preview iframe { display: block; width: 100%; height: calc(100% - 56px); border: 0; background: #fff; }
+  @media (max-width: 639px) { dialog.preview { width: 100vw; height: 100svh; border-radius: 0; } }
 </style>
 </head>
 <body>
@@ -53,41 +99,20 @@
      tipos Red Hat Display / Red Hat Text
      moments: word-highlight na seção #porque (a frase que explica por que ter um site) -->
 
-<header class="nav">
+<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="#top"><img src="logo.svg" alt="Deds" width="71" height="22"></a>
+    <a class="nav__logo" href="#top"><img src="logo-branco.svg" alt="Deds" width="71" height="22"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#servicos">Serviços</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#projetos">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Sites</p>
-              <a href="https://sistema-solar3d.vercel.app">Sistema Solar 3D<span>Órbitas e eclipse em 3D</span></a>
-              <a href="https://medicinaancestral.vercel.app">Medicina Ancestral<span>Guia de plantas com busca</span></a>
-              <a href="https://alem-da-nuvem.vercel.app">Além da Nuvem<span>Campanha sobre o vape</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Sistemas</p>
-              <a href="https://muraletec.vercel.app">Mural de Trabalhos<span>Login de aluno e professor</span></a>
-              <a href="https://biosseguridadesuina.vercel.app">Biosseguridade Suína<span>Granja 3D com simulação</span></a>
-              <a href="https://github.com/rckhz/calculator-web-winforms-mobile">Calculadora<span>Web, Windows e celular</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#projetos">
-              <div class="panel"><img class="frame__img" src="img/menu-bios.webp" alt="Tela de boas práticas do site Biosseguridade Suína, com cartões de rodolúvio e pedilúvio" loading="lazy"></div>
-              <span class="t-card">Todos os projetos</span>
-              <span class="t-small muted">Sites e sistemas com o link de cada um</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#modelos">Modelos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#como-funciona">Como funciona</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Perguntas</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contato</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp</a>
+      <a class="btn btn--primary nav__cta" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -98,27 +123,21 @@
 <main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 projetos abertos no GitHub</p>
-        <h1 id="hero-h">Sites e sistemas para negócios de Santos</h1>
-        <p class="hero__lead">Fazemos o site que leva quem procura no Google direto para o seu WhatsApp, e sistemas sob medida como agendamento, cadastro e área com login.</p>
+      <div class="hero__text span-8">
+        <h1 id="hero-h">Criamos sites e sistemas que levam você adiante</h1>
+        <p class="hero__lead">Fazemos o site que leva quem procura no Google direto para o seu WhatsApp. Antes de pagar, você recebe uma prévia grátis da página inicial.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projetos">Ver os projetos</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/hero-sistema-solar.webp" alt="O site Sistema Solar 3D: o Sol no centro e os planetas nas suas órbitas sobre um céu estrelado" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="client" data-subject="site Sistema Solar 3D feito pela Deds">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">No ar</span><span>Three.js</span></div>
-          <div class="ly-float__title">Sistema Solar 3D com eclipses</div>
-        </div>
       </div>
     </div></div>
   </section>
 
   <section class="section" id="servicos" aria-labelledby="servicos-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
+      <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head"><h2 id="servicos-h">O que a Deds faz. <span class="muted">Do site simples ao sistema com login.</span></h2></div>
+        </div>
+        <div class="span-6 start-7">
           <ul class="rows">
             <li><span class="rows__name">Site para o seu negócio</span><p>Serviços, fotos, endereço e o botão do WhatsApp, rápido no celular.</p></li>
             <li><span class="rows__name">Cardápio e catálogo online</span><p>Produtos com foto e preço; o pedido chega pronto no seu WhatsApp.</p></li>
@@ -126,31 +145,51 @@
             <li><span class="rows__name">Página interativa</span><p>Mapas, animações e cenas em 3D que o visitante explora.</p></li>
           </ul>
         </div>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="img/servicos-vape.webp" alt="Tela do site Além da Nuvem: um vape desmontado peça por peça, com o reservatório em destaque" loading="lazy" data-source="client" data-subject="site Além da Nuvem feito pela Deds">
-        </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="projetos" aria-labelledby="projetos-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="projetos-h">Sites que a Deds fez. <span class="muted">O código de todos está aberto no GitHub.</span></h2></div>
+      <div class="section-head"><h2 id="projetos-h">Sites que a Deds colocou no ar. <span class="muted">Clique para testar aqui mesmo.</span></h2></div>
       <div class="grid">
-          <a class="card card--row card--open span-4" href="https://sistema-solar3d.vercel.app">
-          <h3>Sistema Solar 3D</h3>
-          <p>Planetas em órbita de verdade e o eclipse visto da Terra, feito com Three.js.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-sistema-solar.webp" alt="Página inicial do Sistema Solar 3D com o título e as órbitas dos planetas" loading="lazy"></div>
-          </a>
-          <a class="card card--row card--open span-4" href="https://medicinaancestral.vercel.app">
+          <a class="card card--row card--open span-6" href="https://medicinaancestral.vercel.app" data-preview="https://medicinaancestral.vercel.app">
           <h3>Medicina Ancestral</h3>
           <p>Guia de plantas medicinais com busca e o nível de evidência de cada uso.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-medicina-ancestral.webp" alt="Página inicial do Medicina Ancestral com a busca por planta ou sintoma" loading="lazy"></div>
+          <div class="panel"><img class="frame__img" src="img/obra-medicina-ancestral.webp" alt="Página inicial do Medicina Ancestral com a busca por planta ou sintoma" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
           </a>
-          <a class="card card--row card--open span-4" href="https://alem-da-nuvem.vercel.app">
+          <a class="card card--row card--open span-6" href="https://alem-da-nuvem.vercel.app" data-preview="https://alem-da-nuvem.vercel.app">
           <h3>Além da Nuvem</h3>
           <p>Campanha sobre o vape que mostra, peça por peça, o que a pessoa inala.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-alem-da-nuvem.webp" alt="Página inicial do Além da Nuvem com a foto de um vape desmontado" loading="lazy"></div>
+          <div class="panel"><img class="frame__img" src="img/obra-alem-da-nuvem.webp" alt="Página inicial do Além da Nuvem com a foto de um vape desmontado" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modelos" aria-labelledby="modelos-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="modelos-h">Modelos para o seu negócio</h2></div>
+      <div class="grid">
+          <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/petshop/" data-preview="https://deds-modelos.vercel.app/petshop/" data-modelo="petshop">
+            <h3>Maré &amp; Pata</h3>
+            <p>Escolha o banho ou a tosa, confira o preço e marque um horário.</p>
+            <div class="panel"><img class="frame__img" src="img/modelo-petshop.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
+          </a>
+          <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/pizzaria/" data-preview="https://deds-modelos.vercel.app/pizzaria/" data-modelo="pizzaria">
+            <h3>Forno da Maré Alta</h3>
+            <p>Monte uma pizza meia a meia e confira o total com a entrega.</p>
+            <div class="panel"><img class="frame__img" src="img/modelo-pizzaria.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
+          </a>
+          <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/pilates/" data-preview="https://deds-modelos.vercel.app/pilates/" data-modelo="pilates">
+            <h3>Studio Salina</h3>
+            <p>Compare os planos, escolha um horário e agende uma aula experimental.</p>
+            <div class="panel"><img class="frame__img" src="img/modelo-pilates.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
+          </a>
+          <a class="card card--row card--open span-6" href="https://deds-modelos.vercel.app/assistencia/" data-preview="https://deds-modelos.vercel.app/assistencia/" data-modelo="assistencia">
+            <h3>Ponto de Solda</h3>
+            <p>Selecione o aparelho e o defeito para calcular o orçamento do conserto.</p>
+            <div class="panel"><img class="frame__img" src="img/modelo-assistencia.webp" alt="" loading="lazy"><span class="preview-pill" aria-hidden="true">Testar aqui</span></div>
           </a>
       </div>
     </div>
@@ -163,25 +202,14 @@
     </div>
   </section>
 
-  <section class="section" id="sistemas" aria-labelledby="sistemas-h">
+  <section class="section" id="como-funciona" aria-labelledby="como-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="sistemas-h">Sistemas com login e simulação. <span class="muted">Feitos para escolas e para o campo.</span></h2></div>
-      <div class="grid">
-          <a class="card card--row card--open span-4" href="https://muraletec.vercel.app">
-          <h3>Mural de Trabalhos</h3>
-          <p>Mural da ETEC Dra. Ruth Cardoso, com login de aluno e de professor.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-mural.webp" alt="Página inicial do Mural de Trabalhos com os cartões do 1º, 2º e 3º ano" loading="lazy"></div>
-          </a>
-          <a class="card card--row card--open span-4" href="https://biosseguridadesuina.vercel.app">
-          <h3>Biosseguridade Suína</h3>
-          <p>Uma granja em 3D para treinar a resposta a um caso de febre aftosa.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-biosseguridade.webp" alt="Granja de suínos em 3D com os galpões e os pontos de controle marcados" loading="lazy"></div>
-          </a>
-          <a class="card card--row card--open span-4" href="https://github.com/rckhz/calculator-web-winforms-mobile">
-          <h3>Calculadora em C#</h3>
-          <p>A mesma calculadora em três versões: para a web, o Windows e o celular.</p>
-          <div class="panel"><img class="frame__img" src="img/obra-calculadora.webp" alt="Calculadora com teclas escuras, operações em laranja e o igual em azul" loading="lazy"></div>
-          </a>
+      <div class="section-head"><h2 id="como-h">Como funciona, em 4 passos. <span class="muted">Tudo pelo WhatsApp.</span></h2></div>
+      <div class="grid steps-grid">
+        <article class="card m-nolift span-3"><span class="step-num">1</span><h3>Conte sobre o negócio</h3><p>Mande o que você faz, onde atende e as fotos que já tiver no celular.</p></article>
+        <article class="card m-nolift span-3"><span class="step-num">2</span><h3>Receba a prévia grátis</h3><p>Montamos a página inicial do seu site e mandamos o link para você testar.</p></article>
+        <article class="card m-nolift span-3"><span class="step-num">3</span><h3>Aprove e peça ajustes</h3><p>Você só paga se gostar. Textos, cores e fotos mudam do seu jeito.</p></article>
+        <article class="card m-nolift span-3"><span class="step-num">4</span><h3>Seu site no ar</h3><p>Publicamos com o seu endereço e o botão direto para o seu WhatsApp.</p></article>
       </div>
     </div>
   </section>
@@ -197,11 +225,11 @@
           <div class="ic-chip-row"><span class="ic-chip"><img class="ic ic-32" src="assets/icons/nextjs.svg" alt="" width="32" height="32">Next.js</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/react.svg" alt="" width="32" height="32">React</span><span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/threejs.svg" alt="" width="32" height="32">Three.js</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/typescript.svg" alt="" width="32" height="32">TypeScript</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/supabase.svg" alt="" width="32" height="32">Supabase</span><span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/vercel.svg" alt="" width="32" height="32">Vercel</span></div>
         </div>
         <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Preciso pagar antes de ver o site?</h3><p>Não. Montamos uma prévia grátis da página inicial e você só paga se aprovar.</p></div>
           <div class="faq__item"><h3>Quanto custa um site?</h3><p>Depende do que ele precisa ter. Conte sobre o seu negócio pelo WhatsApp e mandamos o valor fechado, sem compromisso.</p></div>
-          <div class="faq__item"><h3>Em quanto tempo fica pronto?</h3><p>O prazo vem junto com o orçamento. Um site de uma página fica pronto bem antes de um sistema com login.</p></div>
-          <div class="faq__item"><h3>Preciso ter domínio e hospedagem?</h3><p>Não. Ajudamos a registrar o endereço do site e colocamos tudo no ar para você.</p></div>
+                    <div class="faq__item"><h3>Preciso ter domínio e hospedagem?</h3><p>Não. Colocamos o site no ar para você. Se quiser um endereço próprio, como seunegocio.com.br, você pode registrar o domínio e a gente configura.</p></div>
           <div class="faq__item"><h3>O site abre bem no celular?</h3><p>Sim. Cada tela é montada e testada primeiro no celular, onde a maioria dos clientes vai abrir.</p></div>
-          <div class="faq__item"><h3>Vocês fazem sistemas também?</h3><p>Sim: agendamento, cadastro de clientes, painéis e áreas com login, como o mural da ETEC.</p></div>
+          <div class="faq__item"><h3>Vocês fazem sistemas também?</h3><p>Sim: agendamento, cadastro de clientes, painéis e áreas com login de usuário.</p></div>
         </div>
       </div>
     </div>
@@ -210,36 +238,74 @@
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Peça o orçamento do seu site</h2><p class="t-lead">Conte o que o seu negócio faz e o que o site precisa ter.</p></div>
-        <a class="btn btn--primary" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Peça o orçamento do seu site</h2>
+        <p>Conte o que o seu negócio faz e o que o site precisa ter.</p>
       </div>
-      <div class="close__media"><img src="img/fecho-plantas.webp" alt="Lista de plantas medicinais do site Medicina Ancestral, como cravo-da-índia, erva-cidreira e hortelã" loading="lazy" data-source="client" data-subject="site Medicina Ancestral feito pela Deds"></div>
+      <a class="btn btn--primary btn--xl" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo footer__brand" href="#top"><img src="logo.svg" alt="Deds" width="91" height="28"></a>
-          <p class="footer__lede">Sites e sistemas feitos em Santos.</p>
+          <p class="footer__lede">Sites e sistemas sob medida.</p>
         </div>
         <div class="span-2 footer__col"><h3>Serviços</h3><ul><li><a href="#servicos">O que fazemos</a></li><li><a href="#porque">Por que ter um site</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="#projetos">Sites</a></li><li><a href="#sistemas">Sistemas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Perguntas</h3><ul><li><a href="#faq">Preço e prazo</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="#projetos">Sites no ar</a></li><li><a href="#como-funciona">Como funciona</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Perguntas</h3><ul><li><a href="#faq">Prévia grátis</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://wa.me/5513996694454">WhatsApp (13)&nbsp;99669&#8209;4454</a></li><li><a href="https://github.com/rckhz">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Deds, Santos. Os nomes e logos de produtos pertencem aos seus donos.</span>
+        <span>&copy; 2026 Deds. Os nomes e logos de produtos pertencem aos seus donos.</span>
         <div class="socials"></div>
       </div>
     </div>
   </div>
 </footer>
 
+<dialog class="preview" id="preview" aria-labelledby="preview-title">
+  <div class="preview__bar">
+    <span class="preview__title" id="preview-title"></span>
+    <a class="preview__open" href="https://medicinaancestral.vercel.app" target="_blank" rel="noopener">Abrir em nova aba</a>
+    <button class="preview__close" type="button" aria-label="Fechar a prévia">&times;</button>
+  </div>
+  <iframe title="Prévia do projeto" allow="fullscreen; autoplay; accelerometer; gyroscope" loading="lazy"></iframe>
+</dialog>
+
 <nav class="actionbar" aria-label="Ação rápida">
   <a class="btn btn--primary" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20site.">Pedir orçamento no WhatsApp</a>
 </nav>
 
+<script>
+  // abre o projeto ao vivo dentro do site; Ctrl/Cmd+clique continua abrindo em nova aba
+  (() => {
+    const dlg = document.getElementById('preview'), frame = dlg.querySelector('iframe');
+    const title = dlg.querySelector('.preview__title'), open = dlg.querySelector('.preview__open');
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-preview]');
+      if (!t || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const url = t.dataset.preview;
+      title.textContent = (t.dataset.name || t.querySelector('h3')?.textContent || 'Prévia').trim();
+      open.href = url; frame.src = url; dlg.showModal();
+    });
+    dlg.querySelector('.preview__close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+    // carrega o site ao vivo no topo só em telas de tablet para cima (no celular fica a imagem e o botão)
+    if (matchMedia('(min-width: 640px)').matches) document.querySelectorAll('.hero__live iframe[data-src]').forEach((f) => { f.src = f.dataset.src; });
+    // marca em rosa o link do menu da seção que está na tela
+    const links = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
+    const spy = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) {
+        const id = '#' + en.target.id;
+        links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === id));
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
+  })();
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
