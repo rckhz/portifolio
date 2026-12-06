@@ -29,8 +29,8 @@
   --p-inv-accent:#f28dbf; --p-inv-accent-ink:#111111; --p-inv-action:#f28dbf; --p-inv-action-ink:#111111;
   --font-display:"Red Hat Display", system-ui, sans-serif; --font-text:"Red Hat Text", system-ui, sans-serif;
   --display-weight:400; --display-tracking:-0.025em; --display-tracking-xl:-0.035em;
-}  .tech-layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .tech-layers > :first-child { grid-column: 1 / -1; }
+}
+  .tech-layers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .tech-layers dt { font-weight: 600; font-size: 14px; }
   .tech-layers dd { margin: 6px 0 0; }
 </style>
@@ -240,15 +240,11 @@
               </dd>
             </div>
             <div>
-              <dt>Back-end</dt>
+              <dt>Back-end e banco de dados</dt>
               <dd class="ic-chip-row">
                 <span class="ic-chip"><img class="ic ic-32" src="assets/icons/python.svg" alt="" width="32" height="32">Python</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Banco de dados</dt>
-              <dd class="ic-chip-row">
                 <span class="ic-chip"><img class="ic ic-32" src="assets/icons/sql.svg" alt="" width="32" height="32">SQL</span>
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/postgresql.svg" alt="" width="32" height="32">PostgreSQL</span>
                 <span class="ic-chip"><img class="ic ic-32" src="assets/icons/mongodb.svg" alt="" width="32" height="32">MongoDB</span>
               </dd>
             </div>
