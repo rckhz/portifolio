@@ -95,7 +95,10 @@
   .preview__bar a { color: var(--p-bg); font-size: var(--t-small); }
   .preview__close { width: 44px; height: 44px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--p-bg); font-size: 24px; cursor: pointer; }
   .preview__close:hover { background: rgb(255 255 255 / .1); }
-  dialog.preview iframe { display: block; width: 100%; height: calc(100% - 56px); border: 0; background: #fff; }
+  dialog.preview[open] { display: flex; flex-direction: column; }
+  .preview__bar { flex-shrink: 0; }
+  .preview__inquiry:not([hidden]) { display: grid; place-items: center; flex-shrink: 0; min-height: 48px; padding-bottom: env(safe-area-inset-bottom); background: var(--p-accent); color: var(--p-accent-ink); font-weight: 600; }
+  dialog.preview iframe { flex: 1; min-height: 0; display: block; width: 100%; border: 0; background: #fff; }
   @media (max-width: 639px) { dialog.preview { width: 100vw; height: 100svh; border-radius: 0; } }
 </style>
 </head>
@@ -304,6 +307,7 @@
     <button class="preview__close" type="button" aria-label="Fechar a prévia">&times;</button>
   </div>
   <iframe title="Prévia do projeto" allow="fullscreen; autoplay; accelerometer; gyroscope" loading="lazy"></iframe>
+  <a class="preview__inquiry" target="_blank" rel="noopener" hidden>Quero um site assim</a>
 </dialog>
 
 <nav class="actionbar" aria-label="Ação rápida">
@@ -315,12 +319,22 @@
   (() => {
     const dlg = document.getElementById('preview'), frame = dlg.querySelector('iframe');
     const title = dlg.querySelector('.preview__title'), open = dlg.querySelector('.preview__open');
+    const inquiry = dlg.querySelector('.preview__inquiry');
+    const modelLabels = { petshop: 'pet shop', pizzaria: 'pizzaria', pilates: 'pilates', assistencia: 'assistência técnica' };
     document.addEventListener('click', (e) => {
       const t = e.target.closest('[data-preview]');
       if (!t || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       const url = t.dataset.preview;
       title.textContent = (t.dataset.name || t.querySelector('h3')?.textContent || 'Prévia').trim();
+      const model = modelLabels[t.dataset.modelo];
+      inquiry.hidden = !model;
+      if (model) {
+        const message = 'Oi, Alejandro! Gostei do modelo de ' + model + ' e queria algo parecido pro meu negócio.';
+        inquiry.href = 'https://wa.me/5513996694454?text=' + encodeURIComponent(message);
+      } else {
+        inquiry.removeAttribute('href');
+      }
       open.href = url; frame.src = url; dlg.showModal();
     });
     dlg.querySelector('.preview__close').addEventListener('click', () => dlg.close());
