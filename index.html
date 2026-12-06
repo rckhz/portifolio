@@ -29,7 +29,11 @@
   --p-inv-accent:#f28dbf; --p-inv-accent-ink:#111111; --p-inv-action:#f28dbf; --p-inv-action-ink:#111111;
   --font-display:"Red Hat Display", system-ui, sans-serif; --font-text:"Red Hat Text", system-ui, sans-serif;
   --display-weight:400; --display-tracking:-0.025em; --display-tracking-xl:-0.035em;
-}</style>
+}  .tech-layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tech-layers > :first-child { grid-column: 1 / -1; }
+  .tech-layers dt { font-weight: 600; font-size: 14px; }
+  .tech-layers dd { margin: 6px 0 0; }
+</style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -225,7 +229,36 @@
           <p>Não achou a sua? Mande pelo WhatsApp e respondemos por lá.</p>
           <p><a class="link" href="https://wa.me/5513996694454?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20site.">Mandar uma pergunta</a></p>
           <p class="t-label muted">Ferramentas que usamos</p>
-          <div class="ic-chip-row"><span class="ic-chip"><img class="ic ic-32" src="assets/icons/nextjs.svg" alt="" width="32" height="32">Next.js</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/react.svg" alt="" width="32" height="32">React</span><span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/threejs.svg" alt="" width="32" height="32">Three.js</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/typescript.svg" alt="" width="32" height="32">TypeScript</span><span class="ic-chip"><img class="ic ic-32" src="assets/icons/supabase.svg" alt="" width="32" height="32">Supabase</span><span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/vercel.svg" alt="" width="32" height="32">Vercel</span></div>
+          <dl class="tech-layers">
+            <div>
+              <dt>Front-end</dt>
+              <dd class="ic-chip-row">
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/nextjs.svg" alt="" width="32" height="32">Next.js</span>
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/react.svg" alt="" width="32" height="32">React</span>
+                <span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/threejs.svg" alt="" width="32" height="32">Three.js</span>
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/typescript.svg" alt="" width="32" height="32">TypeScript</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Back-end</dt>
+              <dd class="ic-chip-row">
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/python.svg" alt="" width="32" height="32">Python</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Banco de dados</dt>
+              <dd class="ic-chip-row">
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/sql.svg" alt="" width="32" height="32">SQL</span>
+                <span class="ic-chip"><img class="ic ic-32" src="assets/icons/mongodb.svg" alt="" width="32" height="32">MongoDB</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Hospedagem</dt>
+              <dd class="ic-chip-row">
+                <span class="ic-chip"><img class="ic ic-32 ic-ink" src="assets/icons/vercel.svg" alt="" width="32" height="32">Vercel</span>
+              </dd>
+            </div>
+          </dl>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Preciso pagar antes de ver o site?</h3><p>Não. Montamos uma prévia grátis da página inicial e você só paga se aprovar.</p></div>
