@@ -66,6 +66,8 @@
   @media (max-width: 639px) { main > section.hero.hero--split { min-height: 0; padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-8); } }
   #porque .t-label { font-size: var(--t-lead); font-weight: 500; margin-bottom: var(--s-3); }
   #hero-h { font-size: clamp(40px, 5.6vw, 80px); max-width: 14ch; }
+  .nav .nav__logo { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+  .nav__tagline { font: 400 11px/1.2 var(--font-text); letter-spacing: normal; white-space: nowrap; color: #eee; }
   .nav__logo img { display: block; height: 22px; width: auto; }
   .footer__brand img { display: block; height: 28px; width: auto; }
   :is(#projetos, #modelos) .panel { --p-h: 372px; }
@@ -117,7 +119,7 @@
 <header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="#top"><img src="logo-branco.svg" alt="Deds" width="71" height="22"></a>
+    <a class="nav__logo" href="#top"><img src="logo-branco.svg" alt="Deds" width="71" height="22"><span class="nav__tagline">desenvolvimento de sites</span></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#servicos">Serviços</a></div>
       <div class="nav__item"><a class="nav__link" href="#projetos">Projetos</a></div>
